@@ -23,6 +23,23 @@
 @media(max-width:760px){.node{width:clamp(65px,29%,108px)}}
 @media(max-width:430px){.tool button{width:100%}}
 @media(prefers-reduced-motion:reduce){.links .flow{display:none}.node[aria-pressed=true] .dot{animation:none}}
+
+.map-tools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#101c16;border-bottom:1px solid var(--edge)}
+.plot{touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#243229,#101b17 66%,#0a120e)}
+.plot.dragging{cursor:grabbing}
+.plot::before{background-image:radial-gradient(circle,#c7e0c36e 1px,transparent 1.5px),radial-gradient(circle,#d1f5b936 1px,transparent 1.5px);background-size:57px 53px,37px 41px;background-position:13px 4px,0 17px}
+.orbit-ring{fill:none;stroke:#7797823b;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 7}
+.node{width:clamp(70px,15%,112px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;padding:3px;gap:5px;touch-action:none;min-height:57px;overflow:visible}
+.node:hover,.node[aria-pressed=true]{background:none;border:0}
+.node span:last-child{padding:3px 4px;border-radius:5px;background:#0d1b13ed;box-shadow:0 0 8px #0a130f50}
+.node[aria-pressed=true] span:last-child{background:#d5f3a8;color:#172413}
+.node .dot{position:relative;flex:none;width:var(--size,28px);height:var(--size,28px);margin:0;border:1px solid #e5f7cd85;background:radial-gradient(circle at 31% 24%,#f3ffd1,#a7d169 32%,#486b3f 65%,#1b3323);box-shadow:inset -6px -5px 9px #04151166,0 0 13px #a5d26a50}
+.node[data-group=geometry] .dot{background:radial-gradient(circle at 30% 25%,#dcfbff,#80b7dc 34%,#35587c 62%,#1a3049)}
+.node[data-group=chance] .dot{background:radial-gradient(circle at 30% 25%,#ffe5ba,#ed9f7c 34%,#a64f45 65%,#512729)}
+.node[data-group=general] .dot{background:radial-gradient(circle at 31% 24%,#fdf5d2,#d4c480 36%,#8c7151 63%,#483b32)}
+.node[data-group=geometry] .dot::after{content:"";position:absolute;inset:33% -20%;border:1px solid #def5ff9c;border-radius:50%;transform:rotate(-25deg)}
+.node[aria-pressed=true] .dot{outline:1px solid var(--signal);outline-offset:4px}
+@media(max-width:760px){.node{width:clamp(67px,24%,100px)}}
 </style>
 </head>
 <body>
@@ -46,8 +63,8 @@
  </div>
 </section>
 <section id="map" hidden>
- <div class="intro"><p class="kicker">КАРТА ТЕМ</p><h1>Паутинка знаний</h1><p class="muted">Выбери узел. Подсветятся его связи, а в карточке появится объяснение каждого перехода.</p></div>
- <div class="map-layout"><div class="panel map"><div id="plot" class="plot"><svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+ <div class="intro"><p class="kicker">КАРТА ТЕМ</p><h1>Паутинка знаний</h1><p class="muted">Проведи по карте, чтобы повернуть созвездие. Нажми на планету, чтобы увидеть её связи и открыть тему.</p></div>
+ <div class="map-layout"><div class="panel map"><div class="map-tools" aria-label="Управление картой"><button id="turn-left" aria-label="Повернуть карту влево">↶</button><button id="turn-right" aria-label="Повернуть карту вправо">↷</button><button id="reset-view">Сбросить вид</button></div><div id="plot" class="plot"><svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
  <aside class="panel side" id="side" aria-label="Выбранный узел"></aside></div>
 </section>
 <section class="ledger" id="catalog"><h2>Все учебные сайты</h2><p class="muted">Открываются в новой вкладке. Изученные темы можно отмечать на карте.</p><div class="catalog" id="site-list"></div></section>
@@ -56,7 +73,7 @@
 'use strict';
 const BASE='https://mirrorsilence.github.io/';
 const projects={
- 'atlas-formul':['Атлас формул','Справочник по математике 9–10 классов. Здесь можно быстро найти нужное правило.','general'],
+ 'atlas-formul':['Атлас формул 9 класса','Справочник по формулам математики 9 класса. Здесь можно быстро найти нужное правило.','general'],
  'functions-atlas':['Функции','Монотонность, свойства графиков, композиция и обратные функции.','analysis'],
  'trigonometry':['Тригонометрия','Графики и обратные тригонометрические функции.','analysis'],
  'race-limits':['Пределы','Пределы функций и способы вычисления.','analysis'],
@@ -86,17 +103,24 @@ const edges=[
  ['kombinatorika','probability','В задачах с равновозможными исходами комбинаторика помогает подсчитать благоприятные и все исходы.']
 ];
 const ids=Object.keys(projects);
-const large=[[49,39],[48,15],[72,19],[25,13],[12,33],[17,70],[43,86],[70,77],[86,46],[86,89],[51,61]];
-const small=[[49,36],[49,11],[80,23],[18,11],[18,25],[17,58],[17,81],[49,78],[80,46],[80,73],[49,54]];
+// Atlas at the centre. The other topics form a tilted ring around it.
+const orbitOrder=['calculus-10','race-limits','functions-atlas','trigonometry','exam','perpendicular-iso','vectors-3d','stereometry-axioms','probability','kombinatorika'];
+const bodies=Object.fromEntries(orbitOrder.map((id,i)=>[id,2*Math.PI*i/orbitOrder.length-Math.PI/2]));
+let rotation=0,tilt=0.30,gesture=null,dragRelease=0;
+function orbitPosition(angle,amplitude=1){
+ const t=angle+rotation;
+ return [50+36*amplitude*Math.cos(t),50+38*amplitude*Math.sin(t)*Math.cos(tilt)];
+}
 const $=id=>document.getElementById(id);
 let selected='atlas-formul', done;
 try{done=new Set(JSON.parse(localStorage.getItem('math-hub-studied')||'[]'));}catch{done=new Set();}
 const mobile=matchMedia('(max-width:760px)');
 const link=(id,label)=>'<a class="btn" href="'+BASE+id+'/" target="_blank" rel="noopener">'+label+' ↗</a>';
-function renderMap(){
- const positions=mobile.matches?small:large;
+function renderMap(updateCard=true){
+ const positions=ids.map(id=>id==='atlas-formul'?[50,50]:orbitPosition(bodies[id]));
  const xy=Object.fromEntries(ids.map((id,i)=>[id,positions[i]]));
- $('plot').querySelector('svg').innerHTML=edges.map(([a,b])=>{
+ const ring='<ellipse cx="50" cy="50" rx="36" ry="'+38*Math.cos(tilt)+'" class="orbit-ring"/>';
+ $('plot').querySelector('svg').innerHTML=ring+edges.map(([a,b])=>{
   const coordinates=' x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'"';
   if(a!==selected&&b!==selected)return '<line'+coordinates+'/>';
   return '<line'+coordinates+' class="lit"/><line'+coordinates+' class="flow"/>';
@@ -105,11 +129,19 @@ function renderMap(){
   let button=$('node-'+id);
   if(!button){
    button=document.createElement('button');button.id='node-'+id;button.className='node';button.dataset.group=projects[id][2];button.innerHTML='<span class="dot" aria-hidden="true"></span><span></span>';
-   button.onclick=()=>{selected=id;location.hash='map/'+id;renderMap();};$('plot').append(button);
+   button.onclick=e=>{
+    if(e.detail && performance.now()<dragRelease)return;
+    selected=id;location.hash='map/'+id;renderMap();
+   };
+   $('plot').append(button);
   }
   button.lastElementChild.textContent=projects[id][0]+(done.has(id)?' ✓':'');
   button.setAttribute('aria-pressed',selected===id);button.style.left=positions[i][0]+'%';button.style.top=positions[i][1]+'%';
+  const depth=id==='atlas-formul'?1:Math.sin(bodies[id]+rotation);
+  button.style.setProperty('--size',((mobile.matches?23:29)+depth*5)+'px');
+  button.style.zIndex=id===selected?'5':String(Math.floor(2.5+depth));
  }
+ if(!updateCard)return;
  const [title,desc]=projects[selected];
  $('side').innerHTML='<p class="kicker">ВЫБРАННЫЙ УЗЕЛ</p><h2>'+title+'</h2><p class="muted">'+desc+'</p>'+
  (selected==='exam'?'<a class="btn" href="#start">К памятке →</a>':link(selected,'Открыть сайт'))+
@@ -125,6 +157,35 @@ function renderMap(){
   button.onclick=()=>{selected=id;location.hash='map/'+id;renderMap();$('node-'+id).focus();};$('relations').append(button);
  }
 }
+const plot=$('plot');
+function turn(by){
+ rotation+=by;renderMap(false);
+}
+$('turn-left').onclick=()=>turn(-Math.PI/10);
+$('turn-right').onclick=()=>turn(Math.PI/10);
+$('reset-view').onclick=()=>{rotation=0;tilt=.30;renderMap(false);};
+plot.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY,rotation,tilt,dragging:false};
+});
+window.addEventListener('pointermove',e=>{
+ if(gesture?.id!==e.pointerId)return;
+ const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+ if(!gesture.dragging&&Math.hypot(dx,dy)<5)return;
+ if(!gesture.dragging){
+  gesture.dragging=true;plot.classList.add('dragging');plot.setPointerCapture(e.pointerId);
+ }
+ rotation=gesture.rotation+dx*.012;
+ tilt=Math.max(.08,Math.min(.65,gesture.tilt+dy*.005));
+ renderMap(false);
+});
+function stopDrag(e){
+ if(gesture?.id!==e.pointerId)return;
+ if(gesture.dragging)dragRelease=performance.now()+250;
+ gesture=null;plot.classList.remove('dragging');
+}
+window.addEventListener('pointerup',stopDrag);
+window.addEventListener('pointercancel',stopDrag);
 function route(){
  const [page,id]=location.hash.slice(1).split('/');
  const map=page==='map';
