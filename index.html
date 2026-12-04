@@ -25,10 +25,10 @@
 @media(prefers-reduced-motion:reduce){.links .flow{display:none}.node[aria-pressed=true] .dot{animation:none}}
 
 .map-tools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#101c16;border-bottom:1px solid var(--edge)}
-.plot{touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#243229,#101b17 66%,#0a120e)}
+.plot{touch-action:none;cursor:grab;background:radial-gradient(ellipse 48% 33% at 50% 53%,#293d2a,#101b17 83%,#0a120e)}
 .plot.dragging{cursor:grabbing}
 .plot::before{background-image:radial-gradient(circle,#c7e0c36e 1px,transparent 1.5px),radial-gradient(circle,#d1f5b936 1px,transparent 1.5px);background-size:57px 53px,37px 41px;background-position:13px 4px,0 17px}
-.orbit-ring{fill:none;stroke:#7797823b;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 7}
+.orbit-ring{fill:none;stroke:#95bd8970;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 7}
 .node{width:clamp(70px,15%,112px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;padding:3px;gap:5px;touch-action:none;min-height:57px;overflow:visible}
 .node:hover,.node[aria-pressed=true]{background:none;border:0}
 .node span:last-child{padding:3px 4px;border-radius:5px;background:#0d1b13ed;box-shadow:0 0 8px #0a130f50}
@@ -106,10 +106,18 @@ const ids=Object.keys(projects);
 // Atlas at the centre. The other topics form a tilted ring around it.
 const orbitOrder=['calculus-10','race-limits','functions-atlas','trigonometry','exam','perpendicular-iso','vectors-3d','stereometry-axioms','probability','kombinatorika'];
 const bodies=Object.fromEntries(orbitOrder.map((id,i)=>[id,2*Math.PI*i/orbitOrder.length-Math.PI/2]));
-let rotation=0,tilt=0.30,gesture=null,dragRelease=0;
-function orbitPosition(angle,amplitude=1){
- const t=angle+rotation;
- return [50+36*amplitude*Math.cos(t),50+38*amplitude*Math.sin(t)*Math.cos(tilt)];
+const isometricElevation=Math.atan(1/Math.sqrt(2));
+let rotation=0,elevation=isometricElevation,gesture=null,dragRelease=0;
+function orbitProjection(){
+ const radiusX=39;
+ const aspect=$('plot').clientWidth/Math.max(1,$('plot').clientHeight);
+ const radiusY=mobile.matches
+  ? 22*Math.sin(elevation)/Math.sin(isometricElevation)
+  : radiusX*aspect*Math.sin(elevation);
+ return {radiusX,radiusY,position(angle){
+  const t=angle+rotation;
+  return [50+radiusX*Math.cos(t),50+radiusY*Math.sin(t)];
+ }};
 }
 const $=id=>document.getElementById(id);
 let selected='atlas-formul', done;
@@ -117,9 +125,10 @@ try{done=new Set(JSON.parse(localStorage.getItem('math-hub-studied')||'[]'));}ca
 const mobile=matchMedia('(max-width:760px)');
 const link=(id,label)=>'<a class="btn" href="'+BASE+id+'/" target="_blank" rel="noopener">'+label+' ↗</a>';
 function renderMap(updateCard=true){
- const positions=ids.map(id=>id==='atlas-formul'?[50,50]:orbitPosition(bodies[id]));
+ const projection=orbitProjection();
+ const positions=ids.map(id=>id==='atlas-formul'?[50,50]:projection.position(bodies[id]));
  const xy=Object.fromEntries(ids.map((id,i)=>[id,positions[i]]));
- const ring='<ellipse cx="50" cy="50" rx="36" ry="'+38*Math.cos(tilt)+'" class="orbit-ring"/>';
+ const ring=[.46,.73,1].map(factor=>'<ellipse cx="50" cy="50" rx="'+projection.radiusX*factor+'" ry="'+projection.radiusY*factor+'" class="orbit-ring"/>').join('');
  $('plot').querySelector('svg').innerHTML=ring+edges.map(([a,b])=>{
   const coordinates=' x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'"';
   if(a!==selected&&b!==selected)return '<line'+coordinates+'/>';
@@ -163,10 +172,10 @@ function turn(by){
 }
 $('turn-left').onclick=()=>turn(-Math.PI/10);
 $('turn-right').onclick=()=>turn(Math.PI/10);
-$('reset-view').onclick=()=>{rotation=0;tilt=.30;renderMap(false);};
+$('reset-view').onclick=()=>{rotation=0;elevation=isometricElevation;renderMap(false);};
 plot.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0)return;
- gesture={id:e.pointerId,x:e.clientX,y:e.clientY,rotation,tilt,dragging:false};
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY,rotation,elevation,dragging:false};
 });
 window.addEventListener('pointermove',e=>{
  if(gesture?.id!==e.pointerId)return;
@@ -176,7 +185,7 @@ window.addEventListener('pointermove',e=>{
   gesture.dragging=true;plot.classList.add('dragging');plot.setPointerCapture(e.pointerId);
  }
  rotation=gesture.rotation+dx*.012;
- tilt=Math.max(.08,Math.min(.65,gesture.tilt+dy*.005));
+ elevation=Math.max(.48,Math.min(.82,gesture.elevation+dy*.003));
  renderMap(false);
 });
 function stopDrag(e){
@@ -195,7 +204,7 @@ function route(){
  if(page!=='catalog')window.scrollTo(0,0);
 }
 $('site-list').innerHTML=ids.filter(id=>id!=='exam').map(id=>'<a href="'+BASE+id+'/" target="_blank" rel="noopener">'+projects[id][0]+' <span aria-hidden="true">↗</span></a>').join('');
-mobile.addEventListener('change',()=>{if(!$('map').hidden)renderMap();});
+new ResizeObserver(()=>{if(!$('map').hidden)renderMap(false);}).observe(plot);
 window.addEventListener('hashchange',route);route();
 
 function parseDecimal(input){
