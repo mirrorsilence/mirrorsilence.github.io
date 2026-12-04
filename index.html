@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101814">
+<title>Математика 10 · Карта тем</title>
+<style>
+:root{color-scheme:dark;--bg:#101814;--panel:#17231c;--edge:#3a5143;--ink:#eff5e9;--dim:#bacbbe;--signal:#c7fb8d;--warm:#ffad91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input{font:inherit;color:inherit}a{color:var(--signal);text-underline-offset:4px}header{border-bottom:1px solid var(--edge);background:#141e18}header>div,main{max-width:1220px;margin:auto;padding:14px 18px}header>div{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header a{text-decoration:none;font-weight:750}header nav{display:flex;gap:16px;flex-wrap:wrap}.current{color:var(--warm)}h1,h2,h3,p{margin:0 0 11px}h1{font-size:clamp(2.1rem,7vw,4.5rem);line-height:1;letter-spacing:-.065em}h2{line-height:1.18}p{max-width:69ch}.kicker{color:var(--signal);font:700 .84rem/1.4 ui-monospace,monospace;letter-spacing:.14em}.muted{color:var(--dim)}.panel{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.intro{padding:20px 0 12px}.guide{margin-bottom:20px}.rule{margin-top:12px;border-left:3px solid var(--warm)}code,output{font-family:ui-monospace,monospace}.tool{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.tool label{display:grid;gap:4px;flex:1;min-width:150px}input,button,.btn{background:#1b2b20;border:1px solid #55735d;border-radius:8px;padding:9px 13px;min-height:44px}button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:var(--signal)}.btn{display:inline-flex;align-items:center;text-decoration:none}.primary{background:var(--signal);color:#182415;font-weight:800;border-color:var(--signal)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.results div{background:#111b14;padding:8px;border-radius:8px;overflow-wrap:anywhere}.results label{display:block;color:var(--dim);font-size:.84rem}output{color:var(--signal);font-weight:800;font-size:1.1rem}
+.map-layout{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(245px,1fr);gap:12px;margin-top:12px}.map{padding:0;overflow:hidden}.plot{height:555px;position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#24372b 0,#101a14 73%)}.plot::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#65897520 1px,transparent 1px),linear-gradient(90deg,#65897520 1px,transparent 1px);background-size:24px 24px;z-index:-1}.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.links line{stroke:#617e68;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.65}.links .lit{stroke:var(--signal);stroke-width:2;opacity:1}.node{position:absolute;transform:translate(-50%,-50%);padding:5px 7px;display:grid;justify-items:center;align-content:center;min-width:74px;max-width:110px;min-height:54px;background:#14261c;border-color:#628674;font-size:.78rem;line-height:1.14;text-align:center;z-index:1}.node .dot{height:8px;width:8px;border-radius:50%;background:var(--signal);margin-bottom:5px;box-shadow:0 0 10px #aefd9690}.node[data-group=geometry] .dot{background:#8ed7ff}.node[data-group=chance] .dot{background:var(--warm)}.node[aria-pressed=true]{background:#314729;border-color:var(--signal);z-index:2}.side a{margin:0 4px 5px 0}.relation{display:block;width:100%;text-align:left;margin-bottom:7px}.ledger{margin:22px 0}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}.catalog a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;min-height:45px;background:#18251d;border:1px solid var(--edge);border-radius:8px;text-decoration:none}.catalog a:hover{border-color:var(--signal)}details{margin-top:11px}summary{cursor:pointer;font-weight:750}small{color:var(--dim)}:focus-visible{outline:3px solid var(--warm);outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:760px){header>div,main{padding-inline:11px}.grid,.map-layout{grid-template-columns:1fr}.plot{height:600px}.node{min-width:65px;max-width:95px;font-size:.73rem}.results{grid-template-columns:1fr}.panel{padding:12px}.map{padding:0}}
+</style>
+</head>
+<body>
+<header><div><a href="#start">◈ Математика 10</a><nav aria-label="Разделы"><a href="#start" data-route="start">Экзамен</a><a href="#map" data-route="map">Карта</a><a href="#catalog" data-route="catalog">Все сайты</a></nav></div></header>
+<main>
+<section id="start">
+ <div class="intro"><p class="kicker">10 КЛАСС · МАТЕМАТИКА</p><h1>Карта подготовки</h1><p class="muted">Начни с правил записи ответов или выбери тему на карте.</p><a class="btn primary" href="#map">Открыть паутинку тем ↗</a></div>
+ <div class="guide" aria-labelledby="exam-heading"><h2 id="exam-heading">Перед экзаменом</h2><p class="muted">По обложкам работ НИШ для 10 класса, май 2023. В каждой работе 90 минут и 80 баллов.</p>
+ <div class="grid">
+ <article class="panel"><h3>Работа 1 · 10MATHR/01</h3><p><strong>Калькулятор запрещён.</strong> Разрешены линейка, циркуль и транспортир.</p><p>Показывай вычисления и сохраняй точный вид, когда задание его требует. Например, ответ <strong>√2</strong> можно оставить в таком виде, если просят точное значение.</p></article>
+ <article class="panel"><h3>Работа 2 · 10MATHR/02</h3><p><strong>Калькулятор разрешён.</strong> Также можно пользоваться линейкой, циркулем и транспортиром.</p><p>Если в задании нет другого указания, приближённые числовые ответы записывай до <strong>3 значащих цифр</strong>, углы — до <strong>0,1°</strong>.</p></article>
+ </div>
+ <details><summary>Общие инструкции из буклетов</summary><p>Укажи номер центра и кандидата. Пиши тёмно-синей или чёрной ручкой, а чертежи и графики можно выполнять простым твёрдым карандашом. Ответь на все вопросы по-русски. Показывай вычисления, указывай единицы измерения и оставляй поле штрихкода чистым.</p></details><article class="panel rule"><h3>Как записать ответ</h3>
+ <p><strong>3 значащие цифры.</strong> Считай от первой ненулевой цифры. Нули перед ней пропускай. Например, <code>0,004786 → 0,00479</code>. В числе <code>2,00</code> три значащие цифры: конечные нули показывают точность. Для крупных круглых чисел запись <code>1,20 × 10³</code> явно показывает три значащие цифры.</p>
+ <p><strong>3 знака после запятой.</strong> Считай три позиции сразу после запятой. Для того же числа получается <code>0,004786 → 0,005</code>. Это другой способ округления.</p>
+ <p><strong>Угол до 0,1°.</strong> Оставь одну цифру после запятой в градусах: <code>37,46° → 37,5°</code>, <code>60° → 60,0°</code>. Если ответ получился в радианах, умножь его на <code>180°/π</code> перед округлением. Для вычисления углов в градусах на калькуляторе выбери режим <strong>DEG</strong>.</p>
+ <p class="muted">Округляй в конце вычислений. Записывай единицы, если они нужны. Баллы за вопрос указаны в квадратных скобках.</p>
+ <form class="tool" id="round-form"><label for="number">Число для сравнения<input id="number" inputmode="decimal" maxlength="48" value="0,004786"></label><button class="primary">Сравнить</button></form>
+ <p id="round-error" role="status" hidden></p>
+ <div class="results" id="results" aria-live="polite"><div><label for="significant">3 значащие цифры</label><output id="significant"></output></div><div><label for="decimal">3 знака после запятой</label><output id="decimal"></output></div><div><label for="degrees">То же число в градусах, до 0,1°</label><output id="degrees"></output></div></div></article>
+ </div>
+</section>
+<section id="map" hidden>
+ <div class="intro"><p class="kicker">КАРТА ТЕМ</p><h1>Паутинка знаний</h1><p class="muted">Выбери узел. Подсветятся его связи, а в карточке появится объяснение каждого перехода.</p></div>
+ <div class="map-layout"><div class="panel map"><div id="plot" class="plot"><svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+ <aside class="panel side" id="side" aria-label="Выбранный узел"></aside></div>
+</section>
+<section class="ledger" id="catalog"><h2>Все учебные сайты</h2><p class="muted">Открываются в новой вкладке. Изученные темы можно отмечать на карте.</p><div class="catalog" id="site-list"></div></section>
+</main>
+<script>
+'use strict';
+const BASE='https://mirrorsilence.github.io/';
+const projects={
+ 'atlas-formul':['Атлас формул','Справочник по математике 9–10 классов. Здесь можно быстро найти нужное правило.','general'],
+ 'functions-atlas':['Функции','Монотонность, свойства графиков, композиция и обратные функции.','analysis'],
+ 'trigonometry':['Тригонометрия','Графики и обратные тригонометрические функции.','analysis'],
+ 'race-limits':['Пределы','Пределы функций и способы вычисления.','analysis'],
+ 'calculus-10':['Исчисление','Производные и их применение.','analysis'],
+ 'stereometry-axioms':['Аксиомы стереометрии','Точки, прямые, плоскости и их взаимное расположение.','geometry'],
+ 'vectors-3d':['Векторы в 3D','Координаты, длины и действия с векторами в пространстве.','geometry'],
+ 'perpendicular-iso':['Перпендикулярность','Углы и расстояния между прямыми и плоскостями.','geometry'],
+ 'kombinatorika':['Комбинаторика','Перестановки, размещения и сочетания.','chance'],
+ 'probability':['Вероятность','События, условная вероятность и правила вычисления.','chance'],
+ 'exam':['Запись ответа','Три значащие цифры, округление углов и правила двух работ НИШ.','general']
+};
+const edges=[
+ ['exam','atlas-formul','Формулы пригодятся в обеих работах. Округляй итог по условию задачи.'],
+ ['exam','trigonometry','Если угол найден в радианах, переведи его в градусы перед записью ответа в градусах.'],
+ ['exam','perpendicular-iso','Углы между прямыми и плоскостями записывай с требуемой точностью.'],
+ ['atlas-formul','functions-atlas','В атласе можно повторить обозначения и свойства функций.'],
+ ['atlas-formul','stereometry-axioms','Справочник связывает формулы геометрии с определениями.'],
+ ['atlas-formul','kombinatorika','Формулы подсчёта помогают выбрать между сочетаниями и размещениями.'],
+ ['functions-atlas','trigonometry','Обратимость и ограничение области нужны для арксинуса и арккосинуса.'],
+ ['functions-atlas','race-limits','По графику функции можно предположить, к чему стремятся её значения.'],
+ ['functions-atlas','calculus-10','Знак производной помогает исследовать монотонность.'],
+ ['race-limits','calculus-10','Производная определяется как предел отношения приращений.'],
+ ['trigonometry','perpendicular-iso','Синус и косинус применяются в задачах на углы и расстояния.'],
+ ['stereometry-axioms','perpendicular-iso','Аксиомы задают отношения между прямыми и плоскостями. На них строятся признаки перпендикулярности.'],
+ ['stereometry-axioms','vectors-3d','Векторы позволяют описывать в координатах объекты пространства.'],
+ ['vectors-3d','perpendicular-iso','Нулевое скалярное произведение ненулевых векторов означает перпендикулярность.'],
+ ['kombinatorika','probability','В задачах с равновозможными исходами комбинаторика помогает подсчитать благоприятные и все исходы.']
+];
+const ids=Object.keys(projects);
+const large=[[49,39],[48,15],[72,19],[25,13],[12,33],[17,70],[43,86],[70,77],[86,46],[86,89],[51,61]];
+const small=[[49,36],[49,11],[80,23],[18,11],[18,25],[17,58],[17,81],[49,78],[80,46],[80,73],[49,54]];
+const $=id=>document.getElementById(id);
+let selected='atlas-formul', done;
+try{done=new Set(JSON.parse(localStorage.getItem('math-hub-studied')||'[]'));}catch{done=new Set();}
+const mobile=matchMedia('(max-width:760px)');
+const link=(id,label)=>'<a class="btn" href="'+BASE+id+'/" target="_blank" rel="noopener">'+label+' ↗</a>';
+function renderMap(){
+ const positions=mobile.matches?small:large;
+ const xy=Object.fromEntries(ids.map((id,i)=>[id,positions[i]]));
+ $('plot').querySelector('svg').innerHTML=edges.map(([a,b])=>'<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" class="'+(a===selected||b===selected?'lit':'')+'"/>').join('');
+ for(const [i,id] of ids.entries()){
+  let button=$('node-'+id);
+  if(!button){
+   button=document.createElement('button');button.id='node-'+id;button.className='node';button.dataset.group=projects[id][2];button.innerHTML='<span class="dot" aria-hidden="true"></span><span></span>';
+   button.onclick=()=>{selected=id;location.hash='map/'+id;renderMap();};$('plot').append(button);
+  }
+  button.lastElementChild.textContent=projects[id][0]+(done.has(id)?' ✓':'');
+  button.setAttribute('aria-pressed',selected===id);button.style.left=positions[i][0]+'%';button.style.top=positions[i][1]+'%';
+ }
+ const [title,desc]=projects[selected];
+ $('side').innerHTML='<p class="kicker">ВЫБРАННЫЙ УЗЕЛ</p><h2>'+title+'</h2><p class="muted">'+desc+'</p>'+
+ (selected==='exam'?'<a class="btn" href="#start">К памятке →</a>':link(selected,'Открыть сайт'))+
+ '<p><button id="mark" aria-pressed="'+done.has(selected)+'">'+(done.has(selected)?'✓ Изучено':'Отметить изученным')+'</button></p><h3>Связанные темы</h3><div id="relations"></div>';
+ $('mark').onclick=()=>{
+  if(!done.delete(selected))done.add(selected);
+  try{localStorage.setItem('math-hub-studied',JSON.stringify([...done]));}catch{}
+  renderMap();$('mark').focus();
+ };
+ for(const [a,b,reason] of edges.filter(([a,b])=>a===selected||b===selected)){
+  const id=a===selected?b:a, button=document.createElement('button');
+  button.className='relation';button.innerHTML='<strong>'+projects[id][0]+'</strong><br><small>'+reason+'</small>';
+  button.onclick=()=>{selected=id;location.hash='map/'+id;renderMap();$('node-'+id).focus();};$('relations').append(button);
+ }
+}
+function route(){
+ const [page,id]=location.hash.slice(1).split('/');
+ const map=page==='map';
+ $('start').hidden=map||page==='catalog';$('map').hidden=!map;
+ for(const a of document.querySelectorAll('[data-route]'))a.classList.toggle('current',a.dataset.route===(page||'start'));
+ if(map){if(Object.hasOwn(projects,id))selected=id;renderMap();}
+ if(page!=='catalog')window.scrollTo(0,0);
+}
+$('site-list').innerHTML=ids.filter(id=>id!=='exam').map(id=>'<a href="'+BASE+id+'/" target="_blank" rel="noopener">'+projects[id][0]+' <span aria-hidden="true">↗</span></a>').join('');
+mobile.addEventListener('change',()=>{if(!$('map').hidden)renderMap();});
+window.addEventListener('hashchange',route);route();
+
+function parseDecimal(input){
+ const text=input.trim().replace(',','.').replace('−','-');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))return null;
+ const [whole,frac='']=text.replace(/^[+-]/,'').split('.');
+ return {negative:text.startsWith('-'),n:BigInt(whole+frac),places:frac.length};
+}
+function roundAt({n,places},target){
+ const diff=places-target;
+ if(diff<=0)return n*10n**BigInt(-diff);
+ const factor=10n**BigInt(diff);
+ return (n+factor/2n)/factor;
+}
+function fixed(n,places,negative){
+ const sign=n!==0n&&negative?'−':'';
+ if(places<=0)return sign+n+'0'.repeat(-places);
+ const digits=String(n).padStart(places+1,'0');
+ return sign+digits.slice(0,-places)+','+digits.slice(-places);
+}
+function threeSignificant(d){
+ if(d.n===0n)return '0';
+ const magnitude=String(d.n).length-d.places-1;
+ const places=2-magnitude;
+ const rounded=roundAt(d,places);
+ const digits=String(rounded).slice(0,3).padEnd(3,'0');
+ const exponent=String(rounded).length-places-1;
+ if(exponent>=3||(exponent===2&&digits.endsWith('0'))||exponent<=-5)return (d.negative?'−':'')+digits[0]+','+digits.slice(1)+' × 10^'+exponent;
+ return fixed(BigInt(digits),2-exponent,d.negative);
+}
+function showRounding(){
+ const d=parseDecimal($('number').value);
+ $('round-error').hidden=Boolean(d);$('results').hidden=!d;
+ if(!d){$('round-error').textContent='Введи число, например 0,004786 или −37,46.';return;}
+ $('significant').textContent=threeSignificant(d);
+ $('decimal').textContent=fixed(roundAt(d,3),3,d.negative);
+ $('degrees').textContent=fixed(roundAt(d,1),1,d.negative)+'°';
+}
+$('round-form').onsubmit=e=>{e.preventDefault();showRounding();};
+$('number').oninput=showRounding;
+showRounding();
+</script>
+</body></html>
